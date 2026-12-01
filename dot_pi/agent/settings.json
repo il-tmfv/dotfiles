@@ -24,6 +24,20 @@
   "defaultProvider": "zai",
   "defaultModel": "glm-5.4",
   "hideThinkingBlock": true,
+  "compaction": {
+    "enabled": true,
+    "modelOverrides": {
+      "zai/glm-5.3": {
+        "reserveTokens": 750000
+      },
+      "zai/glm-5.3-flash": {
+        "reserveTokens": 750000
+      },
+      "zai/glm-5.4": {
+        "reserveTokens": 750000
+      }
+    }
+  },
   "subagents": {
     "defaultModel": "zai/glm-5.4",
     "agentOverrides": {
