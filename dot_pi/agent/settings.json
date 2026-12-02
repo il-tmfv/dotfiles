@@ -13,7 +13,6 @@
     "git:github.com/code-yeongyu/pi-rules",
     "npm:cc-safety-net",
     "npm:@sting8k/pi-vcc",
-    "../../projects/pi-tmfv",
     "npm:pi-ask-user",
     "npm:@observal/pi-insights"
   ],
