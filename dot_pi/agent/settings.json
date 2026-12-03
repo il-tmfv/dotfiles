@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.8.0",
   "theme": "catppuccin-frappe",
   "packages": [
     "npm:pi-cursor-sdk",
@@ -127,6 +127,14 @@
       }
     },
     "agentOverridesByProvider": {
+      "cloudru": {
+        "scout": { "model": "cloudru/GigaChat/GigaChat-4-37B-A3", "thinking": "off" },
+        "researcher": { "model": "cloudru/GigaChat/GigaChat-4-37B-A3", "thinking": "high" },
+        "worker": { "model": "cloudru/GigaChat/GigaChat-4-37B-A3", "thinking": "high" },
+        "delegate": { "model": "cloudru/GigaChat/GigaChat-4-37B-A3", "thinking": "high" },
+        "reviewer": { "model": "cloudru/GigaChat/GigaChat-4-708B-A41", "thinking": "high" },
+        "oracle": { "model": "cloudru/GigaChat/GigaChat-4-708B-A41", "thinking": "high" }
+      },
       "cursor": {
         "scout": {
           "model": "cursor/composer-2.5"
