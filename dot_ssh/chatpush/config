@@ -88,7 +88,7 @@ Host pushsms_staging
   User staging
 
 ### Push Red Alert
-Host push_red_alert
+Host push_red_alert_staging
   HostName 45.9.26.174
   User staging
 
