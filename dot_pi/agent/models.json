@@ -14,7 +14,7 @@
           "id": "GigaChat/GigaChat-4-708B-A41",
           "name": "GigaChat 4 708B",
           "reasoning": true,
-          "input": ["text"],
+          "input": ["text", "image"],
           "thinkingLevelMap": { "off": null, "minimal": null, "xhigh": null, "max": null },
           "contextWindow": 1000000,
           "maxTokens": 131072,
