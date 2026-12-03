@@ -1,0 +1,76 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "cloudru": {
+      "name": "Cloud.ru Foundation Models",
+      "baseUrl": "https://foundation-models.api.cloud.ru/v1",
+      "api": "openai-completions",
+      "compat": {
+        "supportsStore": false,
+        "supportsReasoningEffort": false
+      },
+      "models": [
+        {
+          "id": "GigaChat/GigaChat-4-708B-A41",
+          "name": "GigaChat 4 708B",
+          "reasoning": true,
+          "input": ["text"],
+          "thinkingLevelMap": { "off": null, "minimal": null, "xhigh": null, "max": null },
+          "contextWindow": 1000000,
+          "maxTokens": 131072,
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+          "compat": { "supportsReasoningEffort": true }
+        },
+        {
+          "id": "GigaChat/GigaChat-4-37B-A3",
+          "name": "GigaChat 4 37B",
+          "reasoning": true,
+          "input": ["text"],
+          "thinkingLevelMap": { "minimal": null, "low": null, "medium": null, "xhigh": null, "max": null },
+          "contextWindow": 262144,
+          "maxTokens": 65536,
+          "cost": { "input": 0.9333, "output": 3.7022, "cacheRead": 0.9333, "cacheWrite": 0 },
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "chatTemplateKwargs": { "reasoning": { "$var": "thinking.enabled" } }
+          }
+        }
+      ]
+    },
+    "zai": {
+      "models": [
+        {
+          "id": "glm-5.4",
+          "name": "GLM-5.4",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": null,
+            "max": "max"
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 131072,
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "compat": {
+            "supportsStore": false,
+            "supportsReasoningEffort": true,
+            "maxTokensField": "max_tokens",
+            "thinkingFormat": "zai",
+            "supportsStrictMode": true,
+            "zaiToolStream": true
+          }
+        }
+      ]
+    }
+  }
+}
