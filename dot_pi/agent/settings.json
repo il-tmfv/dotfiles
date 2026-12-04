@@ -33,7 +33,7 @@
         "reserveTokens": 750000
       },
       "zai/glm-5.4": {
-        "reserveTokens": 750000
+        "reserveTokens": 300000
       }
     }
   },
@@ -128,12 +128,30 @@
     },
     "agentOverridesByProvider": {
       "cloudru": {
-        "scout": { "model": "cloudru/GigaChat/GigaChat-4-37B-A3", "thinking": "off" },
-        "researcher": { "model": "cloudru/GigaChat/GigaChat-4-37B-A3", "thinking": "high" },
-        "worker": { "model": "cloudru/GigaChat/GigaChat-4-37B-A3", "thinking": "high" },
-        "delegate": { "model": "cloudru/GigaChat/GigaChat-4-37B-A3", "thinking": "high" },
-        "reviewer": { "model": "cloudru/GigaChat/GigaChat-4-708B-A41", "thinking": "high" },
-        "oracle": { "model": "cloudru/GigaChat/GigaChat-4-708B-A41", "thinking": "high" }
+        "scout": {
+          "model": "cloudru/GigaChat/GigaChat-4-37B-A3",
+          "thinking": "off"
+        },
+        "researcher": {
+          "model": "cloudru/GigaChat/GigaChat-4-37B-A3",
+          "thinking": "high"
+        },
+        "worker": {
+          "model": "cloudru/GigaChat/GigaChat-4-37B-A3",
+          "thinking": "high"
+        },
+        "delegate": {
+          "model": "cloudru/GigaChat/GigaChat-4-37B-A3",
+          "thinking": "high"
+        },
+        "reviewer": {
+          "model": "cloudru/GigaChat/GigaChat-4-708B-A41",
+          "thinking": "high"
+        },
+        "oracle": {
+          "model": "cloudru/GigaChat/GigaChat-4-708B-A41",
+          "thinking": "high"
+        }
       },
       "cursor": {
         "scout": {
@@ -162,7 +180,7 @@
     }
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-cursor-sdk\",\"scope\":\"user\"}": "0.5.48",
+    "{\"source\":\"npm:pi-cursor-sdk\",\"scope\":\"user\"}": "0.5.49",
     "{\"source\":\"npm:@tmustier/pi-ralph-wiggum\",\"scope\":\"user\"}": "0.2.5",
     "{\"source\":\"npm:@tmustier/pi-usage-extension\",\"scope\":\"user\"}": "0.10.2",
     "{\"source\":\"npm:pi-mcp-adapter\",\"scope\":\"user\"}": "7.0.1",

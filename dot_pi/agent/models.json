@@ -53,7 +53,7 @@
             "xhigh": null,
             "max": "max"
           },
-          "contextWindow": 1000000,
+          "contextWindow": 500000,
           "maxTokens": 131072,
           "cost": {
             "input": 0,
