@@ -42,5 +42,13 @@
     "env": {
       "DATABASE_URI": {{ keyring "pg_mcp" "pushsms" | quote }}
     }
+  },
+  "figma": {
+    "type": "http",
+    "url": "https://mcp.figma.com/mcp",
+    "auth": "oauth",
+    "oauth": {
+      "clientName": "Claude Code"
+    }
   }
 }
