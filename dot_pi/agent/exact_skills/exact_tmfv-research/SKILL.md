@@ -6,6 +6,8 @@ Dispatch a **background sub-agent** to do the research, so you keep working whil
 
 Before launching, resolve the **task number** — the tracker key this research belongs to, e.g. `core-2401` — from the conversation: a tracker key or a tracker link (`CORE-2401` → `core-2401`). If none is in context, ask the user; the prefix is mandatory, never start the research without it.
 
+When the question concerns this codebase (an integration, a migration, a choice between options for this repo), the brief names the files and directories that matter, so the note is grounded in the repo and not only in the sources.
+
 Its job:
 
 1. Investigate the question against **primary sources** (official docs, source code, specs, first-party APIs), not a secondary write-up of them. Follow every claim back to the source that owns it.
