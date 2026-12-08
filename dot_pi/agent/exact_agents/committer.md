@@ -3,8 +3,6 @@ name: committer
 description: Commits, or commits and pushes, the current changes. Runs on a cheap model; sees the diff and the repository instructions, not the parent conversation.
 tools: read, bash
 acceptanceRole: writer
-model: zai/glm-5.3-flash
-thinking: low
 systemPromptMode: replace
 inheritProjectContext: true
 inheritGlobalContext: false

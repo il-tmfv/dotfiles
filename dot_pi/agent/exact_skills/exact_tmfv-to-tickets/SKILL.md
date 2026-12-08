@@ -68,6 +68,8 @@ Do NOT modify the spec file.
 
 **What to build:** the end-to-end behaviour this ticket makes work, from the user's perspective, not a layer-by-layer implementation list.
 
+**Boundaries:** the modules / directories / test files this ticket touches, what stays untouched, and what is explicitly out of scope.
+
 **Blocked by:** the numbers/titles of the tickets that gate this one, or "None (can start immediately)".
 
 **Status:** ready-for-agent
@@ -77,4 +79,8 @@ Do NOT modify the spec file.
 
 </local-ticket-template>
 
-Avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+Tickets are consumed by a fresh-context implementer — a subagent dispatched per ticket with no conversation memory — so write each ticket for that reader:
+
+- **Anchors, not snippets.** Anchor **Boundaries** and acceptance criteria to concrete names — modules, functions, test files (`Services.Max.Sender`, `test/services/max/sender_test.exs`) — so a fresh context never navigates by guesswork; the ticket is consumed immediately, so staleness costs nothing here. Code snippets stay out: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+- **Boundaries are a contract, not steps.** The field states the blast radius — what this ticket may touch, what stays untouched, what is explicitly out of scope — so the reviewer can hold the diff against a named border. Implementation steps stay out of the ticket.
+- **Resolve every relative reference.** "Like it works today", "as with the other types" mean nothing to a fresh context: rewrite each into the concrete current behaviour with its anchor ("an empty lookup sets dispatch status 58, in `Dispatch.StatusSetter`"), or drop the reference.
