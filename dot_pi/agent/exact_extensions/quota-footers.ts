@@ -1,6 +1,7 @@
-// GLM Coding Plan and Cursor subscription quota in the footer status line, one status for all providers.
+// GLM Coding Plan quota in the footer status line, one status for all providers.
 // "·" separates the fields of one provider, "│" separates the providers (the footer joins statuses with a bare space):
-//   "GLM Pro · 5h: 16% ↻ 2h14m · 7d: 4% ↻ Mon 09:00 │ Cursor Enterprise · models: 19% · other: 54% ↻ Dec 4"
+//   "GLM Pro · 5h: 16% ↻ 2h14m · 7d: 4% ↻ Mon 09:00"
+// Cursor is `inFooter: false`: not fetched on a timer and never shown in the footer, only /cursor-usage reads it.
 // Replacement for npm:pi-glm-usage (remove it: `pi remove npm:pi-glm-usage`).
 // - never prints to the terminal: console.error from the old one garbled the TUI
 // - never lets a timer callback reject: the old one could crash pi on a malformed response
@@ -31,6 +32,7 @@ type Provider<Q> = {
   label: string; // starts the footer line and the messages
   refreshMs: number;
   refreshOnSettle: boolean; // refresh when the agent finishes, the work has just spent the quota
+  inFooter: boolean; // fetched on a timer and shown in the footer; otherwise only the command reads it
   noKeyMessage: string;
   /** Resolves to null when the machine has no credentials: the footer line stays hidden. Throws on any failure. */
   load(ctx: ExtensionContext): Promise<Q | null>;
@@ -254,6 +256,7 @@ const glm: Provider<GlmQuota> = {
   label: "GLM",
   refreshMs: 60_000,
   refreshOnSettle: true,
+  inFooter: true,
   noKeyMessage: "GLM quota: no Z.AI API key (ZAI_API_KEY or auth.json → zai.key)",
   async load(ctx) {
     const key = await ctx.modelRegistry.getApiKeyForProvider("zai");
@@ -430,6 +433,7 @@ const cursor: Provider<CursorQuota> = {
   label: "Cursor",
   refreshMs: 5 * 60_000,
   refreshOnSettle: false, // pi turns do not spend the Cursor quota
+  inFooter: false,
   noKeyMessage: "Cursor usage: no token (CURSOR_ACCESS_TOKEN or `cursor-agent login`)",
   async load() {
     try {
@@ -469,12 +473,13 @@ export default function (pi: ExtensionAPI) {
   const trackers = [glmTracker, cursorTracker];
   let ctx: ExtensionContext | null = null;
 
-  /** One status line for every provider that has something to show; a provider with a broken formatter is skipped, not fatal. */
+  /** One status line for every footer provider that has something to show; a provider with a broken formatter is skipped, not fatal. */
   const paint = (): void => {
     const c = ctx;
     if (!c) return;
     const parts: string[] = [];
     for (const t of trackers) {
+      if (!t.provider.inFooter) continue;
       try {
         const line = t.line(c.ui.theme);
         if (line) parts.push(line);
@@ -493,7 +498,7 @@ export default function (pi: ExtensionAPI) {
   pi.on("session_start", (_event, c) => {
     if (!c.hasUI) return; // print/json modes: no footer to fill
     ctx = c;
-    for (const t of trackers) t.start(c);
+    for (const t of trackers) if (t.provider.inFooter) t.start(c);
   });
 
   // final idle signal: refresh right after the work that spent the quota
