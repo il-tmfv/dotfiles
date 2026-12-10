@@ -1,0 +1,11 @@
+[ui]
+permission_mode = "auto"
+theme = "gruvbox-dark-hard"
+
+[ui.status_line]
+type = "builtin"
+items = ["cwd", "context", "turn-timer"]
+
+# 66% of the 256k window is 168960 tokens, next to Composer's 170k compact point.
+[model."grok-4.7"]
+auto_compact_threshold_percent = 66
