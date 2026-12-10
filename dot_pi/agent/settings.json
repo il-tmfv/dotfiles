@@ -96,7 +96,7 @@
         ]
       },
       "delegate": {
-        "model": "zai/glm-5.3",
+        "model": "zai/glm-5.3-flash",
         "thinking": "high",
         "tools": [
           "read",
@@ -135,6 +135,10 @@
       },
       "figma-worker": {
         "model": "zai/glm-5.3-flash",
+        "thinking": "high"
+      },
+      "senior-worker": {
+        "model": "zai/glm-5.4",
         "thinking": "high"
       }
     },
