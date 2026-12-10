@@ -2,9 +2,7 @@
   "lastChangelogVersion": "1.9.0",
   "theme": "catppuccin-frappe",
   "packages": [
-    "npm:pi-cursor-sdk",
     "npm:pi-btw",
-    "npm:@tmustier/pi-usage-extension",
     "npm:@diegopetrucci/pi-context-inspector",
     "npm:@sherif-fanous/pi-catppuccin",
     "npm:pi-mcp-adapter",
@@ -175,37 +173,9 @@
         "figma-worker": {
           "model": "cloudru/GigaChat/GigaChat-4-708B-A41",
           "thinking": "high"
-        }
-      },
-      "cursor": {
-        "scout": {
-          "model": "cursor/composer-2.5"
         },
-        "researcher": {
-          "model": "cursor/grok-4.6",
-          "thinking": "low"
-        },
-        "worker": {
-          "model": "cursor/grok-4.6",
-          "thinking": "high"
-        },
-        "delegate": {
-          "model": "cursor/grok-4.6",
-          "thinking": "high"
-        },
-        "reviewer": {
-          "model": "cursor/grok-4.7",
-          "thinking": "high"
-        },
-        "oracle": {
-          "model": "cursor/grok-4.7@500k",
-          "thinking": "high"
-        },
-        "committer": {
-          "model": "cursor/composer-2.5"
-        },
-        "figma-worker": {
-          "model": "cursor/grok-4.6",
+        "senior-worker": {
+          "model": "cloudru/GigaChat/GigaChat-4-708B-A41",
           "thinking": "high"
         }
       }
