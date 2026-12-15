@@ -1,6 +1,6 @@
 {{- /*
   Single source of MCP servers for Cursor (dot_cursor/private_mcp.json.tmpl)
-  and Claude Code (modify_private_dot_claude.json). Must stay valid JSON:
+  and ZCode (dot_zcode/cli/modify_private_config.json). Must stay valid JSON:
   no // comments, use template comments instead.
 */ -}}
 {
@@ -43,6 +43,10 @@
       "DATABASE_URI": {{ keyring "pg_mcp" "pushsms" | quote }}
     }
   },
+  {{- /*
+    Figma's registration endpoint admits listed client names only
+    (api.figma.com/v1/oauth/mcp/register); any other name gets a 403.
+  */}}
   "figma": {
     "type": "http",
     "url": "https://mcp.figma.com/mcp",

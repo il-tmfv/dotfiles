@@ -1,0 +1,11 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /* Replaces only the mcp.servers key; the rest of ~/.zcode/cli/config.json is ZCode state. */ -}}
+{{- /* ZCode's server schema is strict: an untyped `oauth` block gets the authorization_code type and Claude's `auth` marker is dropped. The client name passes through unchanged: Figma registers listed names only and answers 403 to ZCode's own name. */ -}}
+{{- $servers := includeTemplate "mcp-servers.json" . | fromJson -}}
+{{- range $name, $s := $servers -}}
+{{- if and (hasKey $s "oauth") (not (hasKey $s.oauth "type")) -}}
+{{- $_ := set $s.oauth "type" "authorization_code" -}}
+{{- $_ := unset $s "auth" -}}
+{{- end -}}
+{{- end -}}
+{{- fromJson .chezmoi.stdin | setValueAtPath "mcp.servers" $servers | toPrettyJson -}}
