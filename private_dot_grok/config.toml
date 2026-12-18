@@ -1,5 +1,5 @@
 [ui]
-permission_mode = "ask"
+permission_mode = "auto"
 theme = "gruvbox-dark-hard"
 
 [ui.status_line]
@@ -12,3 +12,7 @@ items = [
 
 [model."grok-4.7"]
 auto_compact_threshold_percent = 66
+
+[models]
+default = "gpt-6.3-astra[fast=false]"
+default_reasoning_effort = "medium"
