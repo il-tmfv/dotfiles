@@ -12,7 +12,8 @@
     "npm:cc-safety-net",
     "npm:@sting8k/pi-vcc",
     "npm:pi-ask-user",
-    "npm:@observal/pi-insights"
+    "npm:@observal/pi-insights",
+    "npm:pi-goal-x"
   ],
   "defaultTools": [
     "+codemode"
