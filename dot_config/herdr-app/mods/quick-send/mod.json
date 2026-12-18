@@ -1,0 +1,2 @@
+{ "place": "none", "title": "Quick send", "overlay": { "kind": "popup", "at": "top", "offset": 40, "width": 560 },
+  "palette": [{ "title": "Quick send: фразы агенту и вызов tmfv-скилла в активного агента", "command": "mod.open", "args": { "name": "quick-send" }, "words": "send prompt snippet agent активная панель отправить" }] }

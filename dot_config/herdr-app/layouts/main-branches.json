@@ -92,32 +92,52 @@
           "children": [
             {
               "id": "main",
-              "type": "block",
-              "content": {
-                "tab": "active",
-                "pane": {
-                  "header": {
-                    "content": {
-                      "mod": "pane"
-                    },
-                    "reveal": "always",
-                    "height": 30,
-                    "position": "top"
+              "type": "column",
+              "gap": 6,
+              "children": [
+                {
+                  "id": "main-tab",
+                  "type": "block",
+                  "content": {
+                    "tab": "active",
+                    "pane": {
+                      "header": {
+                        "content": {
+                          "mod": "pane"
+                        },
+                        "reveal": "always",
+                        "height": 30,
+                        "position": "top"
+                      },
+                      "background": "background",
+                      "border": {
+                        "width": 1,
+                        "color": "border"
+                      },
+                      "focus": {
+                        "width": 1,
+                        "color": "accent"
+                      },
+                      "radius": 10,
+                      "gap": 8,
+                      "lone": true
+                    }
                   },
-                  "background": "background",
-                  "border": {
-                    "width": 1,
-                    "color": "border"
+                  "size": {
+                    "weight": 1
+                  }
+                },
+                {
+                  "id": "quick-send",
+                  "type": "block",
+                  "size": {
+                    "px": 34
                   },
-                  "focus": {
-                    "width": 1,
-                    "color": "accent"
-                  },
-                  "radius": 10,
-                  "gap": 8,
-                  "lone": true
+                  "content": {
+                    "mod": "quick-send"
+                  }
                 }
-              }
+              ]
             },
             {
               "id": "panel",
