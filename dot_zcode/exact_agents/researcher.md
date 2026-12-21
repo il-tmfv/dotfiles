@@ -3,7 +3,7 @@ name: "researcher"
 description: "Autonomous web researcher — searches, evaluates, and synthesizes a focused research brief."
 color: blue
 model: "account:zai-individual-coding-plan/GLM-5.3-Flash"
-thoughtLevel: high
+thoughtLevel: max
 tools:
   - Read
   - Grep

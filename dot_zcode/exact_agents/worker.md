@@ -3,7 +3,7 @@ name: "worker"
 description: "Implementation agent for normal tasks — bounded, well-specified changes on a flash model. Use `senior-worker` when the task is risky or underspecified."
 color: orange
 model: "account:zai-individual-coding-plan/GLM-5.3-Flash"
-thoughtLevel: high
+thoughtLevel: max
 injectAgentsMd: true
 ---
 

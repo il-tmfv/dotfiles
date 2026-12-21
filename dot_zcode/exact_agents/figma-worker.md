@@ -3,7 +3,7 @@ name: "figma-worker"
 description: "Frontend/design implementation — Figma layouts and design-to-code, Code Connect, Tailwind UI. Reads the ticket or task, works in Figma via MCP and in the repo, reports back."
 color: cyan
 model: "account:zai-individual-coding-plan/GLM-5.3-Flash"
-thoughtLevel: high
+thoughtLevel: max
 tools:
   - "*"
 skills:
