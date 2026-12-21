@@ -69,7 +69,7 @@
       },
       "worker": {
         "model": "zai/glm-5.3-flash",
-        "thinking": "high",
+        "thinking": "max",
         "tools": [
           "read",
           "grep",
@@ -121,7 +121,7 @@
       },
       "reviewer": {
         "model": "zai/glm-5.4",
-        "thinking": "high"
+        "thinking": "max"
       },
       "oracle": {
         "model": "zai/glm-5.4",
@@ -133,7 +133,7 @@
       },
       "figma-worker": {
         "model": "zai/glm-5.3-flash",
-        "thinking": "high"
+        "thinking": "max"
       },
       "senior-worker": {
         "model": "zai/glm-5.4",
