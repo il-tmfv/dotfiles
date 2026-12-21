@@ -1,7 +1,7 @@
 ---
 name: senior-worker
 description: Heavy implementation and debugging. Multi-step refactors, stuck bugs, and architecture-sensitive changes that are too risky for worker.
-model: grok-4.7[context=256k,reasoning_effort=high,fast=false]
+model: grok-4.7[context=256k,reasoning_effort=xhigh,fast=false]
 is_background: true
 tools: Read, Grep, Glob, LS, Bash, Edit, Write, mcp__postgres_production, mcp__grafana
 ---
