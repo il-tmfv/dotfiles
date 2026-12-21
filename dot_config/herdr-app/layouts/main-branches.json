@@ -26,6 +26,20 @@
           "type": "column",
           "children": [
             {
+              "id": "machine-stats",
+              "type": "block",
+              "content": {
+                "mod": "machine-stats",
+                "props": {
+                  "compact": true
+                }
+              },
+              "size": {
+                "px": 68
+              },
+              "min": 56
+            },
+            {
               "id": "spaces",
               "type": "block",
               "content": {
@@ -158,7 +172,12 @@
                       "id": "changes",
                       "type": "block",
                       "content": {
-                        "mod": "changes"
+                        "mod": "gitview",
+                        "props": {
+                          "replaces": {
+                            "mod": "changes"
+                          }
+                        }
                       }
                     },
                     {
