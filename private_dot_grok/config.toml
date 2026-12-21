@@ -14,5 +14,5 @@ items = [
 auto_compact_threshold_percent = 66
 
 [models]
-default = "grok-4.7[fast=false]"
-default_reasoning_effort = "xhigh"
+default = "gemini-4-neon"
+default_reasoning_effort = "high"
