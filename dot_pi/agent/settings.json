@@ -12,7 +12,8 @@
     "npm:@sting8k/pi-vcc",
     "npm:pi-ask-user",
     "npm:@observal/pi-insights",
-    "npm:pi-goal-x"
+    "npm:pi-goal-x",
+    "npm:@narumitw/pi-plan-mode"
   ],
   "defaultTools": [
     "+codemode"
