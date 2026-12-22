@@ -2,7 +2,6 @@
 name: figma-worker
 description: Frontend/design implementation — Figma layouts and design-to-code, Code Connect, Tailwind UI. Reads the ticket or task, works in Figma via MCP and in the repo, reports back.
 aliases: designer, frontend
-advertise: true
 acceptanceRole: writer
 async: true
 tools: read, grep, find, ls, bash, edit, write, contact_supervisor, mcp:figma/use_figma, mcp:figma/get_design_context, mcp:figma/get_screenshot, mcp:figma/get_metadata, mcp:figma/get_variable_defs, mcp:figma/create_new_file, mcp:figma/get_code_connect_map, mcp:figma/get_context_for_code_connect

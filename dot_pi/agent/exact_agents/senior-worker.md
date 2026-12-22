@@ -1,8 +1,7 @@
 ---
 name: senior-worker
-description: Heavy-duty implementation and debugging — multi-step refactoring, stuck bugs, architecture-sensitive changes. Use when a task is too hard or too risky for `worker`/`delegate` (flash).
+description: Heavy-duty implementation and debugging. Pick it over `worker`/`delegate` (flash) when the task crosses several layers that must agree (service + endpoint + migration, context + schema + controller), touches locks, transactions, idempotency or data-rewriting migrations, runs commands that change DB state by hand, or is a bug a flash worker already failed to fix.
 aliases: heavy
-advertise: true
 acceptanceRole: writer
 async: true
 tools: read, grep, find, ls, bash, edit, write, contact_supervisor, mcp:postgres_production, mcp:grafana

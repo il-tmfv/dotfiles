@@ -4,7 +4,7 @@ Agent working files — specs, tickets, glossary, ADRs, notes — live under `.t
 
 # Sub-agents
 
-Agent types are named in the `subagent` tool's own description (`scout` reads, `worker` edits, `reviewer` reviews). The full list, or one agent's description, comes from `subagent_agents`: a direct tool without codemode; in codemode a script tool, `tools.subagent_agents({ search })` in a script — it is not a member of the `subagents` namespace, and `subagent_agent_edit` writes agent files rather than listing them.
+Pick an agent by its description: `tools.subagent_agents({})` in a codemode script lists every enabled agent with its description (`{ agent }` describes one). Reach it only that way — with codemode on, pi-subagents hides it from the tool list and `tool_search` does not surface it; `subagent_agent_edit` writes agent files rather than listing them. The names in the `subagent` tool's description (`scout` reads, `worker` edits, `reviewer` reviews) are examples, not the full set.
 
 # Thinking discipline
 
