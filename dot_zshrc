@@ -194,6 +194,7 @@ alias gpthis='gp --set-upstream origin $(git_current_branch)'
 
 alias ccc='claude --setting-sources user,local'
 alias pic='ASDF_NODEJS_VERSION=26.13.1 pi'
+alias pb='PI_SUBAGENT_PI_BINARY=pi-bolt pi-bolt'
 
 export EDITOR='nvim'
 export DISABLE_SPRING=1
