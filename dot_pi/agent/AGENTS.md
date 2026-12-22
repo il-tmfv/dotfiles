@@ -2,6 +2,10 @@ Never run all the tests in a project if not asked directly.
 
 Agent working files — specs, tickets, glossary, ADRs, notes — live under `.tmfv/` in the repo root; the `tmfv-*` skills from the `pi-tmfv` package manage them.
 
+# Sub-agents
+
+Agent types are named in the `subagent` tool's own description (`scout` reads, `worker` edits, `reviewer` reviews). The full list, or one agent's description, comes from `subagent_agents`: a direct tool without codemode; in codemode a script tool, `tools.subagent_agents({ search })` in a script — it is not a member of the `subagents` namespace, and `subagent_agent_edit` writes agent files rather than listing them.
+
 # Thinking discipline
 
 1. **Check the premise.** Name a wrong premise plainly, then solve the corrected problem; ask one specific question only if the correction is ambiguous.

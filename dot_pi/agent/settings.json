@@ -7,7 +7,6 @@
     "npm:pi-mcp-adapter",
     "npm:pi-subagents",
     "npm:pi-web-access",
-    "git:github.com/code-yeongyu/pi-rules",
     "npm:cc-safety-net",
     "npm:@sting8k/pi-vcc",
     "npm:pi-ask-user",
@@ -42,6 +41,7 @@
       "scout": {
         "model": "zai/glm-5.3-flash",
         "thinking": "high",
+        "inheritProjectContext": false,
         "tools": [
           "read",
           "grep",
@@ -49,19 +49,7 @@
           "ls",
           "bash",
           "write",
-          "contact_supervisor",
-          "mcp:postgres_production",
-          "mcp:grafana"
-        ],
-        "excludeTools": [
-          "grafana_add_activity_to_incident",
-          "grafana_alerting_manage_routing",
-          "grafana_alerting_manage_rules",
-          "grafana_create_annotation",
-          "grafana_create_folder",
-          "grafana_create_incident",
-          "grafana_update_annotation",
-          "grafana_update_dashboard"
+          "contact_supervisor"
         ]
       },
       "researcher": {
@@ -191,7 +179,8 @@
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
     "{\"source\":\"git:github.com/code-yeongyu/pi-rules\",\"scope\":\"user\"}": "0.2.0",
     "{\"source\":\"npm:@sting8k/pi-vcc\",\"scope\":\"user\"}": "0.13.1",
-    "{\"source\":\"npm:@diegopetrucci/pi-context-inspector\",\"scope\":\"user\"}": "0.1.20"
+    "{\"source\":\"npm:@diegopetrucci/pi-context-inspector\",\"scope\":\"user\"}": "0.1.20",
+    "{\"source\":\"npm:@narumitw/pi-plan-mode\",\"scope\":\"user\"}": "0.68.0"
   },
   "extensions": [
     "-builtin:mcp"
