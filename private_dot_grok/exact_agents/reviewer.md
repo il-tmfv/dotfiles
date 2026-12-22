@@ -1,7 +1,7 @@
 ---
 name: reviewer
 description: Read-only review of diffs, plans, and proposed solutions. Reports evidence and a merge verdict. Does not edit.
-model: grok-4.7[context=256k,reasoning_effort=high,fast=false]
+model: grok-4.7[context=256k,reasoning_effort=xhigh,fast=false]
 readonly: true
 tools: Read, Grep, Glob, LS
 ---
