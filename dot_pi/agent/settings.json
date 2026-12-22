@@ -110,7 +110,7 @@
       },
       "reviewer": {
         "model": "zai/glm-5.4",
-        "thinking": "max"
+        "thinking": "high"
       },
       "oracle": {
         "model": "zai/glm-5.4",
