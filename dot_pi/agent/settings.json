@@ -5,14 +5,14 @@
     "npm:pi-btw",
     "npm:@sherif-fanous/pi-catppuccin",
     "npm:pi-mcp-adapter",
-    "npm:pi-subagents",
     "npm:pi-web-access",
     "npm:cc-safety-net",
     "npm:@sting8k/pi-vcc",
     "npm:pi-ask-user",
     "npm:@observal/pi-insights",
     "npm:pi-goal-x",
-    "npm:@narumitw/pi-plan-mode"
+    "npm:@narumitw/pi-plan-mode",
+    "npm:@everyx/pi-subagent@1.11.1"
   ],
   "defaultTools": [
     "+codemode"
@@ -32,141 +32,6 @@
       },
       "zai/glm-5.4": {
         "reserveTokens": 300000
-      }
-    }
-  },
-  "subagents": {
-    "defaultModel": "zai/glm-5.4",
-    "agentOverrides": {
-      "scout": {
-        "model": "zai/glm-5.3-flash",
-        "thinking": "high",
-        "inheritProjectContext": false,
-        "tools": [
-          "read",
-          "grep",
-          "find",
-          "ls",
-          "bash",
-          "write",
-          "contact_supervisor"
-        ]
-      },
-      "researcher": {
-        "model": "zai/glm-5.3-flash",
-        "thinking": "high"
-      },
-      "worker": {
-        "model": "zai/glm-5.3-flash",
-        "thinking": "max",
-        "tools": [
-          "read",
-          "grep",
-          "find",
-          "ls",
-          "bash",
-          "edit",
-          "write",
-          "contact_supervisor",
-          "mcp:postgres_production",
-          "mcp:grafana"
-        ],
-        "excludeTools": [
-          "grafana_add_activity_to_incident",
-          "grafana_alerting_manage_routing",
-          "grafana_alerting_manage_rules",
-          "grafana_create_annotation",
-          "grafana_create_folder",
-          "grafana_create_incident",
-          "grafana_update_annotation",
-          "grafana_update_dashboard"
-        ]
-      },
-      "delegate": {
-        "model": "zai/glm-5.3-flash",
-        "thinking": "high",
-        "tools": [
-          "read",
-          "grep",
-          "find",
-          "ls",
-          "bash",
-          "edit",
-          "write",
-          "contact_supervisor",
-          "mcp:postgres_production",
-          "mcp:grafana"
-        ],
-        "excludeTools": [
-          "grafana_add_activity_to_incident",
-          "grafana_alerting_manage_routing",
-          "grafana_alerting_manage_rules",
-          "grafana_create_annotation",
-          "grafana_create_folder",
-          "grafana_create_incident",
-          "grafana_update_annotation",
-          "grafana_update_dashboard"
-        ]
-      },
-      "reviewer": {
-        "model": "zai/glm-5.4",
-        "thinking": "high"
-      },
-      "oracle": {
-        "model": "zai/glm-5.4",
-        "thinking": "high"
-      },
-      "committer": {
-        "model": "zai/glm-5.3-flash",
-        "thinking": "low"
-      },
-      "figma-worker": {
-        "model": "zai/glm-5.3-flash",
-        "thinking": "max"
-      },
-      "senior-worker": {
-        "model": "zai/glm-5.4",
-        "thinking": "high"
-      }
-    },
-    "agentOverridesByProvider": {
-      "cloudru": {
-        "scout": {
-          "model": "cloudru/GigaChat/GigaChat-4-37B-A3",
-          "thinking": "off"
-        },
-        "researcher": {
-          "model": "cloudru/GigaChat/GigaChat-4-37B-A3",
-          "thinking": "high"
-        },
-        "worker": {
-          "model": "cloudru/GigaChat/GigaChat-4-37B-A3",
-          "thinking": "high"
-        },
-        "delegate": {
-          "model": "cloudru/GigaChat/GigaChat-4-37B-A3",
-          "thinking": "high"
-        },
-        "reviewer": {
-          "model": "cloudru/GigaChat/GigaChat-4-708B-A41",
-          "thinking": "high"
-        },
-        "oracle": {
-          "model": "cloudru/GigaChat/GigaChat-4-708B-A41",
-          "thinking": "high"
-        },
-        "committer": {
-          "model": "cloudru/GigaChat/GigaChat-4-37B-A3",
-          "thinking": "off"
-        },
-        "figma-worker": {
-          "model": "cloudru/GigaChat/GigaChat-4-708B-A41",
-          "thinking": "high"
-        },
-        "senior-worker": {
-          "model": "cloudru/GigaChat/GigaChat-4-708B-A41",
-          "thinking": "high"
-        }
       }
     }
   },

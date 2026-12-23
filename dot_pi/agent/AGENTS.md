@@ -4,7 +4,9 @@ Agent working files — specs, tickets, glossary, ADRs, notes — live under `.t
 
 # Sub-agents
 
-Pick an agent by its description: `tools.subagent_agents({})` in a codemode script lists every enabled agent with its description (`{ agent }` describes one). Reach it only that way — with codemode on, pi-subagents hides it from the tool list and `tool_search` does not surface it; `subagent_agent_edit` writes agent files rather than listing them. The names in the `subagent` tool's description (`scout` reads, `worker` edits, `reviewer` reviews) are examples, not the full set.
+- Default: a sub-agent inherits this session's model and thinking.
+- Read-only research (code, a database, logs): `model: "zai/glm-5.3-flash"`, `thinking: "high"`, tools limited to read/search and the `mcp` gateway.
+- Everything that writes, and every review, inherits. Commits go through `/commit`.
 
 # Thinking discipline
 
