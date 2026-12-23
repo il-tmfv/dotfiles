@@ -6,7 +6,7 @@ Agent working files — specs, tickets, glossary, ADRs, notes — live under `.t
 
 - Default: a sub-agent inherits this session's model and thinking.
 - Read-only research (code, a database, logs): `model: "zai/glm-5.3-flash"`, `thinking: "high"`, tools limited to read/search and the `mcp` gateway.
-- Everything that writes, and every review, inherits; writing work goes through the `tmfv-delegation` skill. Commits go through `/commit`.
+- Everything that writes, and every review, inherits. Commits go through `/commit`.
 
 # Thinking discipline
 
