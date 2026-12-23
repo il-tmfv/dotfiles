@@ -54,5 +54,16 @@
     "oauth": {
       "clientName": "Claude Code"
     }
+  },
+  "playwright": {
+    "command": "npx",
+    "args": [
+      "-y",
+      "@playwright/mcp@latest",
+      "--browser=firefox"
+    ],
+    "env": {
+      "ASDF_NODEJS_VERSION": "26.13.1"
+    }
   }
 }
