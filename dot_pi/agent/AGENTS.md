@@ -2,12 +2,6 @@ Never run all the tests in a project if not asked directly.
 
 Agent working files — specs, tickets, glossary, ADRs, notes — live under `.tmfv/` in the repo root; the `tmfv-*` skills from the `pi-tmfv` package manage them.
 
-# Sub-agents
-
-- Default: a sub-agent inherits this session's model and thinking.
-- Read-only research (code, a database, logs): `model: "zai/glm-5.3-flash"`, `thinking: "high"`, tools limited to read/search and the `mcp` gateway.
-- Everything that writes, and every review, inherits. Commits go through `/commit`.
-
 # Thinking discipline
 
 1. **Check the premise.** Name a wrong premise plainly, then solve the corrected problem; ask one specific question only if the correction is ambiguous.
