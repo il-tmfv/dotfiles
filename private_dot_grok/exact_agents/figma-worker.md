@@ -1,7 +1,7 @@
 ---
 name: figma-worker
 description: Figma and frontend implementation. Design-to-code, Code Connect, and Tailwind UI. Works in Figma and in the repo.
-model: composer-2.5[fast=false]
+model: inherit
 is_background: true
 tools: Read, Grep, Glob, LS, Bash, Edit, Write, mcp__figma__use_figma, mcp__figma__get_design_context, mcp__figma__get_screenshot, mcp__figma__get_metadata, mcp__figma__get_variable_defs, mcp__figma__create_new_file, mcp__figma__get_code_connect_map, mcp__figma__get_context_for_code_connect
 ---

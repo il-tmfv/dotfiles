@@ -1,7 +1,7 @@
 ---
 name: worker
 description: Implements an approved task with small edits, then runs the tests and linters for the files it touched.
-model: composer-2.5[fast=false]
+model: inherit
 tools: Read, Grep, Glob, LS, Bash, Edit, Write, mcp__postgres_production, mcp__grafana
 ---
 

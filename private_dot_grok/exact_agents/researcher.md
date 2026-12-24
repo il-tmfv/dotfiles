@@ -1,7 +1,7 @@
 ---
 name: researcher
 description: Web and docs research. Returns a sourced brief with confidence, contradictions, and gaps.
-model: composer-2.5[fast=false]
+model: inherit
 tools: Read, Write, WebSearch, WebFetch
 ---
 

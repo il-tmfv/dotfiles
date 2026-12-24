@@ -1,7 +1,7 @@
 ---
 name: scout
 description: Fast codebase recon. Returns entry points, data flow, risks, and where the next agent should start.
-model: composer-2.5[fast=false]
+model: inherit
 tools: Read, Grep, Glob, LS, Bash, Write, mcp__postgres_production, mcp__grafana
 ---
 

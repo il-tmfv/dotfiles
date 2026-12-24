@@ -1,7 +1,7 @@
 ---
 name: committer
 description: Commits the current changes, and pushes only when the task says so. Does not edit files or run tests.
-model: composer-2.5[fast=false]
+model: inherit
 tools: Read, Bash
 ---
 

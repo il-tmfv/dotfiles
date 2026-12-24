@@ -1,7 +1,7 @@
 ---
 name: oracle
 description: Read-only second opinion before a risky decision. Challenges assumptions and names the safest next move. Does not edit.
-model: grok-4.7[context=256k,reasoning_effort=high,fast=false]
+model: inherit
 readonly: true
 tools: Read, Grep, Glob, LS, Bash
 ---

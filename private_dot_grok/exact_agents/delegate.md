@@ -1,7 +1,7 @@
 ---
 name: delegate
 description: General implementation delegate for a bounded task. Edits files, validates the files it touched, and returns the result.
-model: composer-2.5[fast=false]
+model: inherit
 tools: Read, Grep, Glob, LS, Bash, Edit, Write, mcp__postgres_production, mcp__grafana
 ---
 
