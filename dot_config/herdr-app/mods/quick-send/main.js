@@ -1,5 +1,5 @@
 // Quick send: ряд кнопок под панелью агента. Каждая вставляет в промпт активной панели
-// команду /skill:<имя> с пробелом в конце, без Enter — дописываете аргументы и отправляете сами.
+// команду /<имя> с пробелом в конце, без Enter — дописываете аргументы и отправляете сами.
 // Скиллы не захардкожены: ряд читается из ~/.agents/skills/<prefix>*/SKILL.md (обновляется
 // раз в 10 минут), берутся те, у кого в frontmatter disable-model-invocation: true —
 // их модель сама не подхватывает, вызывать должны вы. Настройки — в config.js.
@@ -102,7 +102,7 @@ export default class QuickSend extends View {
     return {
       name,
       label: config.labels[name] ?? titleCase(name.slice(config.prefix.length)),
-      text: `/skill:${name} `,
+      text: `/${name} `,
       hint: description.replace(/^Only when the user asks for it by name\.?\s*/i, ""),
     };
   }
