@@ -1,6 +1,8 @@
 // GLM Coding Plan quota in the footer status line, one status for all providers.
 // "·" separates the fields of one provider, "│" separates the providers (the footer joins statuses with a bare space):
-//   "GLM Pro · 5h: 16% ↻ 2h14m · 7d: 4% ↻ Mon 09:00"
+//   "GLM Pro · 5h: 16% ↻ 2h14m · 7d: 4% ↻ Mon 09:00 │ DeepSeek · ¥110.00 · $3.50 │ Σ 763,00 ₽"
+// The Σ part is the total of every money balance converted to RUB at the CBR daily rates
+// (https://cbr.ru/scripts/XML_daily.asp, no key, cached for 24h on disk).
 // Cursor is `inFooter: false`: not fetched on a timer and never shown in the footer, only /cursor-usage reads it.
 // Replacement for npm:pi-glm-usage (remove it: `pi remove npm:pi-glm-usage`).
 // - never prints to the terminal: console.error from the old one garbled the TUI
@@ -9,8 +11,11 @@
 // - Cursor token comes from CURSOR_ACCESS_TOKEN, else the macOS Keychain item written by
 //   `cursor-agent login` (the editor keeps its own copy in state.vscdb encrypted at rest)
 // - backs off up to 5 min on errors, keeps the last good numbers marked as stale
-// /glm-usage and /cursor-usage refresh now and print the details.
+// /glm-usage, /cursor-usage and /deepseek-usage refresh now and print the details.
 import { execFile } from "node:child_process";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
 import { promisify } from "node:util";
 import type { ExtensionAPI, ExtensionContext } from "@earendil-works/pi-coding-agent";
 
@@ -26,6 +31,9 @@ const PROVIDER_SEP = " │ ";
 
 type Theme = ExtensionContext["ui"]["theme"];
 
+/** A money balance in some currency; the RUB total is computed from these. */
+type Money = { currency: string; total: number };
+
 /** One meter shown in the footer: how it is loaded and how it reads. */
 type Provider<Q> = {
   command: string;
@@ -36,6 +44,8 @@ type Provider<Q> = {
   noKeyMessage: string;
   /** Resolves to null when the machine has no credentials: the footer line stays hidden. Throws on any failure. */
   load(ctx: ExtensionContext): Promise<Q | null>;
+  /** Money balances to include in the RUB total; providers without money (percent meters) omit it. */
+  money?(q: Q): Money[];
   formatStatus(q: Q, stale: boolean, theme: Theme): string;
   formatDetails(q: Q): string;
 };
@@ -129,6 +139,17 @@ class Tracker<Q> {
   line(theme: Theme): string | undefined {
     if (this.quota) return this.provider.formatStatus(this.quota, this.stale, theme);
     return this.error ? theme.fg("dim", `${this.provider.label} ✗ ${this.error}`) : undefined;
+  }
+
+  /** Money balances of the last good response; empty when there are none or the numbers are stale. */
+  money(): Money[] {
+    const q = this.quota;
+    if (!q || this.stale || !this.provider.money) return [];
+    try {
+      return this.provider.money(q);
+    } catch {
+      return [];
+    }
   }
 
   /** One fetch-and-render. Never rejects, so it is safe from timers and fire-and-forget handlers. */
@@ -290,6 +311,208 @@ const glm: Provider<GlmQuota> = {
     return parts.join(" · ");
   },
 };
+
+// ---------- DeepSeek ----------
+// Documented endpoint: GET https://api.deepseek.com/user/balance → is_available + balance_infos[{currency: CNY|USD, total_balance, granted_balance, topped_up_balance}] (amounts as strings).
+const DEEPSEEK_BALANCE_URL = "https://api.deepseek.com/user/balance";
+
+type Currency = "USD" | "CNY" | string;
+type Balance = { currency: Currency; total: number; granted: number | null; toppedUp: number | null };
+type DeepSeekQuota = { available: boolean; balances: Balance[] };
+
+/** Total below these marks the balance as low: [error, warning]; unknown currencies are never colored. */
+const LOW_BALANCE: Record<string, [number, number]> = { USD: [1, 5], CNY: [7, 35] };
+const currencySymbol = (c: Currency): string => (c === "USD" ? "$" : c === "CNY" ? "¥" : `${c} `);
+const fmtMoney = (c: Currency, amount: number): string => `${currencySymbol(c)}${amount.toFixed(2)}`;
+
+function parseDeepSeekBalance(json: unknown): DeepSeekQuota {
+  const root = obj(json);
+  const infos = Array.isArray(root.balance_infos) ? root.balance_infos : null;
+  if (!infos) throw new Error("unexpected response shape");
+  const balances: Balance[] = [];
+  for (const raw of infos) {
+    const r = obj(raw);
+    const total = num(r.total_balance);
+    const currency = typeof r.currency === "string" ? r.currency.toUpperCase() : null;
+    if (total === null || !currency) throw new Error("unexpected balance entry");
+    balances.push({ currency, total, granted: num(r.granted_balance), toppedUp: num(r.topped_up_balance) });
+  }
+  if (!balances.length) throw new Error("no balances in response");
+  return { available: root.is_available !== false, balances };
+}
+
+/** Low money is bad news, so the colors are inverted compared to the percent meters; stale stays unstyled. */
+const colorForBalance = (b: Balance, stale: boolean, theme: Theme): ((s: string) => string) => {
+  const marks = LOW_BALANCE[b.currency];
+  if (stale || !marks) return plain;
+  return b.total <= marks[0] ? (s) => theme.fg("error", s) : b.total <= marks[1] ? (s) => theme.fg("warning", s) : plain;
+};
+
+const deepseek: Provider<DeepSeekQuota> = {
+  money: (q) => q.balances.map((b) => ({ currency: b.currency, total: b.total })),
+  command: "deepseek-usage",
+  label: "DeepSeek",
+  refreshMs: 5 * 60_000,
+  refreshOnSettle: true, // pi turns spend the balance directly
+  inFooter: true,
+  noKeyMessage: "DeepSeek balance: no API key (DEEPSEEK_API_KEY or auth.json → deepseek.key)",
+  async load(ctx) {
+    const key = await ctx.modelRegistry.getApiKeyForProvider("deepseek");
+    if (!key) return null;
+    return parseDeepSeekBalance(await fetchJson(DEEPSEEK_BALANCE_URL, "GET", { Authorization: `Bearer ${key}` }));
+  },
+  formatStatus(q, stale, theme) {
+    const parts = [`DeepSeek${q.available ? "" : " (insufficient)"}`];
+    for (const b of q.balances) {
+      parts.push(colorForBalance(b, stale, theme)(fmtMoney(b.currency, b.total)));
+    }
+    return dimIfStale(parts.join(FIELD), stale, theme);
+  },
+  formatDetails(q) {
+    const parts = [`DeepSeek${q.available ? "" : " (balance insufficient for API calls)"}`];
+    for (const b of q.balances) {
+      const extra: string[] = [];
+      if (b.granted !== null) extra.push(`granted ${fmtMoney(b.currency, b.granted)}`);
+      if (b.toppedUp !== null) extra.push(`topped-up ${fmtMoney(b.currency, b.toppedUp)}`);
+      parts.push(`${fmtMoney(b.currency, b.total)}${extra.length ? ` (${extra.join(", ")})` : ""}`);
+    }
+    return parts.join(" · ");
+  },
+};
+
+// ---------- CBR daily rates → RUB total ----------
+// Official CBR feed, no key: XML in windows-1251, one rate per day (Value / Nominal = RUB per 1 unit).
+// The CBR publishes XML_daily.asp once per business day (~11:30 MSK), so the rates are fetched at most
+// once per day and cached on disk: restarting pi does not touch cbr.ru at all.
+const CBR_URL = "https://cbr.ru/scripts/XML_daily.asp";
+const RATES_CACHE_PATH = join(homedir(), ".pi", "agent", "cache", "quota-footers-rates.json");
+const RATES_TTL_MS = 24 * 60 * 60_000;
+const RATES_RETRY_MS = 30 * 60_000;
+
+type Rates = Map<string, number>; // currency code → RUB per 1 unit
+
+/** Disk cache: `{ at, rates }`; anything unreadable or older than the TTL is ignored. */
+function readRatesCache(): Rates | null {
+  try {
+    const raw = obj(JSON.parse(readFileSync(RATES_CACHE_PATH, "utf8")));
+    const at = num(raw.at);
+    const stored = obj(raw.rates);
+    if (at === null || Date.now() - at >= RATES_TTL_MS) return null;
+    const rates: Rates = new Map();
+    for (const [code, value] of Object.entries(stored)) {
+      const n = num(value);
+      if (n !== null && n > 0) rates.set(code, n);
+    }
+    return rates.has("USD") && rates.has("CNY") ? rates : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeRatesCache(rates: Rates): void {
+  try {
+    mkdirSync(join(homedir(), ".pi", "agent", "cache"), { recursive: true });
+    writeFileSync(RATES_CACHE_PATH, JSON.stringify({ at: Date.now(), rates: Object.fromEntries(rates) }));
+  } catch {
+    // a missing cache costs one extra request next session, not a failure
+  }
+}
+
+/** Parses the CBR daily XML; throws when USD or CNY is missing so the caller keeps the previous rates. */
+function parseCbrXml(xml: string): Rates {
+  const rates: Rates = new Map([["RUB", 1]]);
+  for (const m of xml.matchAll(/<Valute[^>]*>([\s\S]*?)<\/Valute>/g)) {
+    const body = m[1]!;
+    const code = /<CharCode>([^<]+)<\/CharCode>/.exec(body)?.[1]?.trim().toUpperCase();
+    const nominal = num(/<Nominal>([^<]+)<\/Nominal>/.exec(body)?.[1]?.replace(",", "."));
+    const value = num(/<Value>([^<]+)<\/Value>/.exec(body)?.[1]?.replace(",", "."));
+    if (code && nominal && value) rates.set(code, value / nominal);
+  }
+  if (!rates.has("USD") || !rates.has("CNY")) throw new Error("CBR rates missing USD/CNY");
+  return rates;
+}
+
+async function fetchRates(): Promise<Rates> {
+  const res = await fetch(CBR_URL, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+  if (!res.ok) throw new HttpError(res.status, CBR_URL);
+  return parseCbrXml(new TextDecoder("windows-1251").decode(await res.arrayBuffer()));
+}
+
+/** Keeps the CBR rates fresh on its own timer; failures keep the last good rates and retry sooner. */
+class RatesStore {
+  private rates: Rates | null = null;
+  private timer: ReturnType<typeof setTimeout> | null = null;
+  private inFlight: Promise<void> | null = null;
+  private active = false;
+  private nextDelay = RATES_TTL_MS;
+  onUpdate: (() => void) | null = null;
+
+  start(): void {
+    this.stop();
+    this.active = true;
+    const cached = readRatesCache();
+    if (cached) {
+      // fresh enough: no request at all, just re-check when the cache expires
+      this.rates = cached;
+      this.nextDelay = RATES_TTL_MS;
+      this.arm();
+      return;
+    }
+    void this.tick().finally(() => this.arm());
+  }
+
+  stop(): void {
+    this.active = false;
+    if (this.timer) clearTimeout(this.timer);
+    this.timer = null;
+  }
+
+  /** Sum of all money balances in RUB, formatted, or undefined when there is nothing (or no rates) to show. */
+  totalRub(balances: Money[]): string | undefined {
+    const rates = this.rates;
+    if (!rates) return undefined;
+    let sum = 0;
+    let count = 0;
+    for (const b of balances) {
+      const rate = rates.get(b.currency.toUpperCase());
+      if (rate === undefined) continue; // a currency the CBR does not list is skipped, not fatal
+      sum += b.total * rate;
+      count++;
+    }
+    return count ? `Σ ${sum.toLocaleString("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ₽` : undefined;
+  }
+
+  private tick(): Promise<void> {
+    if (this.inFlight) return this.inFlight;
+    this.inFlight = (async () => {
+      try {
+        this.rates = await fetchRates();
+        writeRatesCache(this.rates);
+        this.nextDelay = RATES_TTL_MS;
+      } catch {
+        this.nextDelay = RATES_RETRY_MS; // keep the previous rates; the total just stays on yesterday's numbers
+      } finally {
+        this.inFlight = null;
+      }
+      try {
+        this.onUpdate?.();
+      } catch {
+        // the repaint must not break the timer chain either
+      }
+    })();
+    return this.inFlight;
+  }
+
+  private arm(): void {
+    if (this.timer) clearTimeout(this.timer);
+    this.timer = null;
+    if (!this.active) return;
+    this.timer = setTimeout(() => {
+      this.timer = null;
+      void this.tick().finally(() => this.arm());
+    }, this.nextDelay);
+  }
+}
 
 // ---------- Cursor ----------
 // Undocumented dashboard API, read out of Cursor's own clients; may change without notice.
@@ -469,8 +692,10 @@ const cursor: Provider<CursorQuota> = {
 
 export default function (pi: ExtensionAPI) {
   const glmTracker = new Tracker(glm);
+  const deepseekTracker = new Tracker(deepseek);
   const cursorTracker = new Tracker(cursor);
-  const trackers = [glmTracker, cursorTracker];
+  const trackers = [glmTracker, deepseekTracker, cursorTracker];
+  const rates = new RatesStore();
   let ctx: ExtensionContext | null = null;
 
   /** One status line for every footer provider that has something to show; a provider with a broken formatter is skipped, not fatal. */
@@ -488,17 +713,26 @@ export default function (pi: ExtensionAPI) {
       }
     }
     try {
+      const money = trackers.filter((t) => t.provider.inFooter).flatMap((t) => t.money());
+      const total = rates.totalRub(money);
+      if (total) parts.push(total);
+    } catch {
+      // the total is a bonus: never let it break the footer
+    }
+    try {
       c.ui.setStatus(STATUS_ID, parts.length ? parts.join(PROVIDER_SEP) : undefined);
     } catch {
       // the footer is gone already
     }
   };
   for (const t of trackers) t.onUpdate = paint;
+  rates.onUpdate = paint;
 
   pi.on("session_start", (_event, c) => {
     if (!c.hasUI) return; // print/json modes: no footer to fill
     ctx = c;
     for (const t of trackers) if (t.provider.inFooter) t.start(c);
+    rates.start();
   });
 
   // final idle signal: refresh right after the work that spent the quota
@@ -508,10 +742,12 @@ export default function (pi: ExtensionAPI) {
 
   pi.on("session_shutdown", () => {
     for (const t of trackers) t.stop();
+    rates.stop();
     ctx = null;
   });
 
   pi.registerCommand(glm.command, command(glmTracker));
+  pi.registerCommand(deepseek.command, command(deepseekTracker));
   pi.registerCommand(cursor.command, command(cursorTracker));
 }
 
